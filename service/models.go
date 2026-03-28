@@ -97,7 +97,7 @@ func fetchModelsFromAPI(config Config) (map[string]ModelCacheEntry, error) {
 		return nil, fmt.Errorf("error creating request: %w", err)
 	}
 
-	for key, value := range getRaycastHeaders(config) {
+	for key, value := range getRaycastHeaders(config, nil) {
 		req.Header.Set(key, value)
 	}
 
