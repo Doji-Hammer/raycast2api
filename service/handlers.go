@@ -147,7 +147,7 @@ func handleChatCompletions(c *gin.Context, config Config) {
 		return
 	}
 
-	for key, value := range getRaycastHeaders(config) {
+	for key, value := range getRaycastHeaders(config, requestBody) {
 		req.Header.Set(key, value)
 	}
 

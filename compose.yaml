@@ -1,16 +1,13 @@
 services:
   raycast2api:
-    image: ghcr.io/missuo/raycast2api:latest
+    build: .
+    image: raycast2api:local
     container_name: raycast2api
     restart: unless-stopped
     ports:
-      - "8080:8080"
-    environment:
-      - PORT=8080
-      # Raycast API Key
-      - RAYCAST_BEARER_TOKEN=XXXX
-      # YOUR API Key
-      - API_KEY=XXXX
+      - "8082:8080"
+    env_file:
+      - .env
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/health"]
       interval: 30s

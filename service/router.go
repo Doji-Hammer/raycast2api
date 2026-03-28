@@ -36,8 +36,12 @@ func setupMiddlewares(router *gin.Engine, config Config) {
 		c.Next()
 	})
 
-	// API key validation middleware
+	// API key validation middleware (skip for health check)
 	router.Use(func(c *gin.Context) {
+		if c.Request.URL.Path == "/health" {
+			c.Next()
+			return
+		}
 		if !validateAPIKey(c, config) {
 			c.JSON(http.StatusUnauthorized, ErrorResponse{
 				Error: struct {
