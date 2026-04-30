@@ -17,10 +17,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/missuo/raycast2api/service"
+	"gopkg.in/DataDog/dd-trace-go.v1/ddtrace/tracer"
 )
 
 // Main function
 func main() {
+	tracer.Start()
+	defer tracer.Stop()
+
 	config := service.InitConfig()
 
 	fmt.Printf("Raycast2API has been successfully launched! Listening on %v\n", config.Port)

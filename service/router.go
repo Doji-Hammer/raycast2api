@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	gintrace "gopkg.in/DataDog/dd-trace-go.v1/contrib/gin-gonic/gin"
 )
 
 // setupMiddlewares configures all middlewares for the router
@@ -70,6 +71,7 @@ func setupMiddlewares(router *gin.Engine, config Config) {
 // setupRoutes configures all routes for the application
 func Router(config *Config) *gin.Engine {
 	router := gin.Default()
+	router.Use(gintrace.Middleware("raycast2api"))
 	setupMiddlewares(router, *config) // Dereference when passing to setupMiddlewares
 	router.POST("/v1/chat/completions", func(c *gin.Context) {
 		handleChatCompletions(c, *config) // Dereference when passing to handlers
